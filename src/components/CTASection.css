@@ -1,0 +1,170 @@
+.cta-section {
+  position: relative;
+  padding: 140px 24px;
+  background: #0a0810;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-sparkle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cta-glow {
+  position: absolute;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+.cta-glow--left {
+  top: -20%;
+  left: -15%;
+  background: rgba(106, 124, 115, 0.15);
+}
+
+.cta-glow--right {
+  bottom: -20%;
+  right: -15%;
+  background: rgba(209, 184, 142, 0.12);
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 5;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #d1b88e;
+  margin-bottom: 28px;
+  opacity: 0.85;
+}
+
+.cta-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+
+.cta-heading em {
+  font-style: italic;
+  color: #d1b88e;
+}
+
+.cta-sub {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.8;
+  margin-bottom: 52px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* Moving border button (same as hero) */
+.cta-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  border-radius: 50px;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-moving-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  background: conic-gradient(
+    from var(--cta-angle, 0deg),
+    transparent 0%,
+    #d1b88e 20%,
+    #fff 40%,
+    #d1b88e 60%,
+    transparent 80%
+  );
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cta-spin 3s linear infinite;
+}
+
+@property --cta-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes cta-spin {
+  to { --cta-angle: 360deg; }
+}
+
+.cta-btn-label {
+  position: relative;
+  z-index: 1;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: #fff;
+  padding: 16px 44px;
+  border-radius: 50px;
+  background: rgba(15, 14, 17, 0.85);
+  backdrop-filter: blur(10px);
+  display: block;
+  transition: background 0.3s;
+}
+
+.cta-btn-primary:hover .cta-btn-label {
+  background: rgba(209, 184, 142, 0.2);
+}
+
+.cta-btn-ghost {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  padding: 16px 28px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+}
+
+.cta-btn-ghost:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}

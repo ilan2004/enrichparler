@@ -1,0 +1,153 @@
+.sticky-cards-section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1000px;
+  background-color: #f7f5f0;
+}
+
+.sticky-cards-label {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  text-align: center;
+}
+
+.sticky-cards-label p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  padding: 6px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Each card */
+.scard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 65%;
+  height: 62%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem;
+  border-radius: 20px;
+  color: #fff;
+  transform-origin: center bottom;
+  will-change: transform;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+/* Two columns */
+.scard-col {
+  flex: 1;
+  height: 100%;
+}
+
+.scard-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+}
+
+.scard-image {
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  flex: 1.1;
+}
+
+.scard-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text content */
+.scard-tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 0;
+}
+
+.scard-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 0;
+}
+
+.scard-title em {
+  font-style: italic;
+}
+
+.scard-desc {
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+.scard-btn {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s;
+  align-self: flex-start;
+}
+
+.scard-btn:hover {
+  background: #fff;
+  color: #2c2c2c;
+  border-color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .scard {
+    width: calc(100% - 3rem);
+    height: 72%;
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1rem;
+  }
+
+  .scard-image {
+    flex: 1;
+    width: 100%;
+    min-height: 180px;
+  }
+
+  .scard-text {
+    gap: 12px;
+  }
+
+  .scard-title { font-size: 1.6rem; }
+}

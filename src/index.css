@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #fff;
+  color: #2c2c2c;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { display: block; max-width: 100%; }
+
+a { text-decoration: none; color: inherit; }
+
+button { cursor: pointer; }
+
+/* ─── Typography scale ─── */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0ede8; }
+::-webkit-scrollbar-thumb { background: #c4a87c; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #b8985e; }
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(209, 184, 142, 0.35);
+  color: #2c2c2c;
+}
+
+/* ─── Focus ─── */
+:focus-visible {
+  outline: 2px solid #d1b88e;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Dark section text reset ─── */
+.dark-section { color: #fff; }
+
+/* ─── Utility: visually hidden ─── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* ─── Page top padding for fixed header ─── */
+main {
+  padding-top: 0;
+}
